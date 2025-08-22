@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Digital Climate Footprint: An Interactive Infographic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* --- University of Sydney Branding --- */
+        :root {
+            --usyd-primary: #D14223; /* Extracted from the EDM header */
+            --usyd-dark: #2D2D2D;
+            --usyd-light-gray: #f8fafc;
+            --usyd-gray: #e2e8f0;
+            --usyd-text: #0f172a;
+            --usyd-text-light: #475569;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--usyd-light-gray);
+            color: var(--usyd-text);
+        }
+        /* Updated to use the solid brand color */
+        .brand-text {
+            color: var(--usyd-primary);
+        }
+        .kpi-card {
+            background-color: white;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid var(--usyd-gray);
+        }
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .section-header {
+            font-size: 2.25rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .section-subheader {
+            font-size: 1.125rem;
+            color: var(--usyd-text-light);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 3rem auto;
+        }
+        .chart-container {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--usyd-gray);
+        }
+        .bee-card-header {
+            padding: 1.5rem;
+        }
+        .bee-card-body {
+            padding: 0 1.5rem 1.5rem 1.5rem;
+        }
+        .flowchart-node {
+            background-color: #f1f5f9; /* slate-100 */
+            border: 2px dashed #94a3b8; /* slate-400 */
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Title -->
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-8 w-8" style="color: var(--usyd-primary);"><path d="M12 22h6a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m4 18 2-2"/><path d="M6 16.5l1-1"/><path d="m5 21 1.5-1.5"/><path d="M10 17l-1.5 1.5"/><path d="M7.5 15.5 9 14"/><path d="m9 18 1.5-1.5"/><path d="m7.5 18.5 1-1"/><path d="M7 17h.01"/></svg>
+                <h1 class="text-xl font-bold text-slate-800">The Digital Climate Footprint</h1>
+            </div>
+            <span class="text-sm font-semibold text-slate-500">University of Sydney | Centre for AI, Trust and Governance</span>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+        <!-- Hero Image Section -->
+        <section id="hero" class="mb-12">
+            <div class="w-full rounded-lg overflow-hidden shadow-lg">
+                <!-- 
+                  !!! IMPORTANT !!!
+                  Replace the placeholder 'src' link below with the public URL of your header image.
+                  To get a URL, you can upload the image to your Blogger media library, then copy its link.
+                -->
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhVC3bbV43HiGwfeX8kap3CBwnKWigYTt76jaFWFA7l7roAk8IifgjjrhRG0Zz8KpvrdFARrSKp31v4zgBaSsn-auns8FL6Ocw76R1lxDZJLGHxRcqGRjTSidg2H-Jdf_4cSdwhKs8oCZDSjpQEHV6bFSTt6uU2OVVkO6649Y8GARIUog/s1600/EDM%20header%201200x400px.png" alt="The University of Sydney skyline with the Centre for AI, Trust, and Governance branding" class="w-full h-auto">
+            </div>
+        </section>
+
+        <!-- Executive Summary Section -->
+        <section id="summary" class="mb-24">
+            <h2 class="section-header brand-text">Executive Summary: The Dashboard</h2>
+            <p class="section-subheader">An at-a-glance overview of the critical connection between AI-driven data centre growth and its tangible ecological consequences for Australian pollinators.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- KPI Cards -->
+                <div class="kpi-card lg:col-span-3 grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
+                    <div>
+                        <h3 class="text-slate-500 font-semibold mb-2">Cumulative CO₂ Emissions (2024-2035)</h3>
+                        <p class="text-4xl font-extrabold" style="color: var(--usyd-dark);">4.8-15.4 Gt</p>
+                        <p class="text-sm text-slate-400 mt-1">from data centre growth</p>
+                    </div>
+                    <div>
+                        <h3 class="text-slate-500 font-semibold mb-2">Attributable Global Warming</h3>
+                        <p class="text-4xl font-extrabold" style="color: var(--usyd-primary);">0.0026-0.0084°C</p>
+                        <p class="text-sm text-slate-400 mt-1">a measurable increase</p>
+                    </div>
+                    <div>
+                        <h3 class="text-slate-500 font-semibold mb-2">Agriculture at Risk</h3>
+                        <p class="text-4xl font-extrabold text-green-500">$4.6 Billion</p>
+                        <p class="text-sm text-slate-400 mt-1">annual value of bee-dependent crops</p>
+                    </div>
+                </div>
+
+                <!-- Risk Dial & Exporter's Paradox -->
+                <div class="kpi-card lg:col-span-1">
+                    <h3 class="font-bold text-lg mb-4 text-center">Bee Barometer: Queen Failure Risk</h3>
+                    <div class="relative w-48 h-48 mx-auto">
+                        <svg class="w-full h-full" viewBox="0 0 36 36">
+                            <path class="text-slate-200" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+                            <path id="risk-dial-path" style="color: var(--usyd-primary);" stroke-linecap="round" stroke-width="3" fill="none" stroke-dasharray="8, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"></path>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                             <span id="risk-dial-text" class="text-3xl font-extrabold text-slate-800">8%</span>
+                             <span class="text-sm font-semibold text-slate-500">Higher Risk</span>
+                        </div>
+                    </div>
+                    <p class="text-center text-sm text-slate-500 mt-4">A <span class="font-bold">0.0046°C</span> warming (Base Case) translates to a significant increase in honeybee queen failure.</p>
+                </div>
+
+                <div class="kpi-card lg:col-span-2">
+                    <h3 class="font-bold text-lg mb-4 text-center">Australia's Exporter's Paradox</h3>
+                    <p class="text-center text-sm text-slate-500 mb-4">Export revenues fund an economy vulnerable to the climate impacts those same exports create.</p>
+                    <div class="h-64 mx-auto" style="max-width: 300px;">
+                        <canvas id="exporterParadoxChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part I Section -->
+        <section id="part1" class="mb-24">
+            <h2 class="section-header brand-text">Part I: The Climate Cost of Digital Growth</h2>
+            <p class="section-subheader">AI has shattered the equilibrium of data centre energy use. Explosive demand is now outpacing both efficiency gains and the greening of our electricity grids, creating a significant new source of carbon emissions.</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container lg:col-span-2">
+                    <h3 class="font-bold text-lg mb-4">Projected Data Centre Energy Demand (2024-2035)</h3>
+                    <canvas id="energyDemandChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="font-bold text-lg mb-4">The Decarbonisation Race</h3>
+                     <p class="text-sm text-slate-500 mb-4">Demand growth is currently winning against grid greening, leading to a net increase in absolute emissions.</p>
+                    <canvas id="decarbonisationRaceChart"></canvas>
+                </div>
+                <div class="chart-container">
+                    <h3 class="font-bold text-lg mb-4">Consuming the Carbon Budget</h3>
+                    <p class="text-sm text-slate-500 mb-4">Data centre growth alone could consume a substantial portion of the world's remaining budget for limiting warming to 1.5°C.</p>
+                    <div class="flex items-center justify-center h-full">
+                        <div class="w-full max-w-sm">
+                            <div class="relative pt-1">
+                                <div class="flex mb-2 items-center justify-between">
+                                    <div>
+                                        <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full" style="background-color: #f0f0f0; color: var(--usyd-dark)">
+                                            Remaining 1.5°C Budget
+                                        </span>
+                                    </div>
+                                    <div class="text-right">
+                                        <span class="text-xs font-semibold inline-block" style="color: var(--usyd-dark)">
+                                            ~500 GtCO₂
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="overflow-hidden h-4 mb-4 text-xs flex rounded" style="background-color: #e2e8f0;">
+                                    <div style="width: 3.08%; background-color: #991b1b;" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center" title="High-Growth Scenario (15.4 Gt)"></div>
+                                    <div style="width: 1.7%; background-color: var(--usyd-primary);" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center" title="Base Case (8.5 Gt)"></div>
+                                    <div style="width: 0.96%; background-color: #FBBF24;" class="shadow-none flex flex-col text-center whitespace-nowrap text-white justify-center" title="Constrained Growth (4.8 Gt)"></div>
+                                </div>
+                                <div class="flex justify-between text-xs">
+                                    <span class="font-semibold" style="color: #991b1b;">High: 3.1%</span>
+                                    <span class="font-semibold" style="color: var(--usyd-primary);">Base: 1.7%</span>
+                                    <span class="font-semibold" style="color: #FBBF24;">Low: 1.0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part II Section -->
+        <section id="part2" class="mb-24">
+            <h2 class="section-header brand-text">Part II: The Bee Barometer</h2>
+            <p class="section-subheader">Fractional degree warming doesn't feel significant, but it dramatically "loads the climate dice," increasing the frequency of extreme heat events that push Australia's vital pollinators past their survival thresholds.</p>
+
+            <div class="chart-container mb-12">
+                <h3 class="font-bold text-lg mb-4 text-center">Loading the Climate Dice: Extreme Heat Amplification</h3>
+                <canvas id="heatAmplificationChart"></canvas>
+            </div>
+
+            <!-- Bee Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Honeybee Card -->
+                <div class="bg-white rounded-2xl shadow-lg flex flex-col">
+                    <div class="flex flex-col h-full">
+                        <div class="bee-card-header bg-amber-100 text-center">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/4/4d/Apis_mellifera_Western_honey_bee.jpg" alt="European Honeybee" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md mx-auto" onerror="this.onerror=null;this.src='https://placehold.co/96x96/fef3c7/ca8a04?text=Bee';">
+                            <h3 class="text-xl font-bold text-amber-800 mt-4">The Generalist: European Honeybee</h3>
+                            <p class="text-sm font-semibold text-amber-600">Apis mellifera</p>
+                            <p class="text-xs text-amber-700 mt-1">Photo: Andreas Trepte, CC BY-SA 2.5</p>
+                        </div>
+                        <div class="bee-card-body flex-grow flex flex-col justify-between">
+                            <p class="text-slate-600 mb-4"><strong>Threat:</strong> A slow, cryptic erosion of reproductive health. Heat stress above 38°C causes irreversible sperm damage in queens, leading to "queen failure" and colony collapse.</p>
+                            <div class="flex items-center space-x-4 mt-auto">
+                                <i data-lucide="thermometer-sun" class="w-12 h-12" style="color: var(--usyd-primary);"></i>
+                                <div>
+                                    <p class="font-bold">Fertility Under Stress</p>
+                                    <div class="w-full bg-slate-200 rounded-full h-2.5 mt-1">
+                                        <div id="fertility-bar" class="bg-amber-500 h-2.5 rounded-full" style="width: 25%; transition: width 1s ease-in-out;"></div>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-1">Sperm viability drops by 56% after 4 hours at 42°C.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stingless Bee Card -->
+                <div class="bg-white rounded-2xl shadow-lg flex flex-col">
+                    <div class="flex flex-col h-full">
+                        <div class="bee-card-header bg-sky-100 text-center">
+                             <img src="https://upload.wikimedia.org/wikipedia/commons/3/30/Sugarbag_bee.jpg" alt="Australian Stingless Bee" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md mx-auto" onerror="this.onerror=null;this.src='https://placehold.co/96x96/e0f2fe/0369a1?text=Bee';">
+                            <h3 class="text-xl font-bold text-sky-800 mt-4">The Native: Stingless Bee</h3>
+                            <p class="text-sm font-semibold text-sky-600">Tetragonula carbonaria</p>
+                            <p class="text-xs text-sky-700 mt-1">Photo: James Niland, CC BY 2.0</p>
+                        </div>
+                        <div class="bee-card-body flex-grow flex flex-col justify-between">
+                            <p class="text-slate-600 mb-4"><strong>Threat:</strong> Acute social collapse. Foragers have a lethal limit of 42°C. A heatwave can wipe out the workforce, creating a "zombie colony" that is ecologically dead.</p>
+                            <div class="flex items-center space-x-4 mt-auto">
+                                <div id="zombie-colony-icon" class="relative w-12 h-12">
+                                    <i data-lucide="home" class="w-12 h-12 text-sky-500"></i>
+                                    <i data-lucide="bee" class="w-5 h-5 absolute top-0 right-0 text-slate-700 bee-icon" style="transition: opacity 1s;"></i>
+                                    <i data-lucide="bee" class="w-5 h-5 absolute bottom-1 left-0 text-slate-700 bee-icon" style="transition: opacity 1s;"></i>
+                                    <i data-lucide="bee" class="w-5 h-5 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-slate-700 bee-icon" style="transition: opacity 1s;"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold">The Zombie Colony Effect</p>
+                                    <p class="text-xs text-slate-500 mt-1">95% forager mortality after 1 hour at 42°C.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carpenter Bee Card -->
+                <div class="bg-white rounded-2xl shadow-lg flex flex-col">
+                    <div class="flex flex-col h-full">
+                        <div class="bee-card-header bg-emerald-100 text-center">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/3/3e/Xylocopa_aeratus.jpg" alt="Green Carpenter Bee" class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md mx-auto" onerror="this.onerror=null;this.src='https://placehold.co/96x96/d1fae5/047857?text=Bee';">
+                            <h3 class="text-xl font-bold text-emerald-800 mt-4">The Specialist: Green Carpenter Bee</h3>
+                            <p class="text-sm font-semibold text-emerald-600">Lestis aeratus</p>
+                            <p class="text-xs text-emerald-700 mt-1">Photo: Louise Docker, CC BY 2.0</p>
+                        </div>
+                        <div class="bee-card-body flex-grow flex flex-col justify-between">
+                            <p class="text-slate-600 mb-4"><strong>Threat:</strong> Climate as a "threat multiplier." More frequent fires destroy its specialized nesting habitat (dead Banksia wood), creating an "ecological desynchronisation" that pushes it to extinction.</p>
+                            <div class="flex items-center space-x-4 mt-auto">
+                                <i data-lucide="flame" class="w-12 h-12" style="color: var(--usyd-primary);"></i>
+                                <div>
+                                    <p class="font-bold">Habitat Destruction</p>
+                                    <p class="text-2xl font-bold" style="color: var(--usyd-primary);">80%</p>
+                                    <p class="text-xs text-slate-500 mt-1">of NSW habitat lost in 2019-20 fires.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Part III Section -->
+        <section id="part3">
+            <h2 class="section-header brand-text">Part III: Strategic Responses & Pathways</h2>
+            <p class="section-subheader">The challenge is significant, but pathways exist. A combination of policy innovation, corporate responsibility, and targeted conservation can forge a future where technology and ecology coexist.</p>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="chart-container lg:col-span-2">
+                    <h3 class="font-bold text-lg mb-6 text-center">Framework: Conditional Grid Access</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                        <div class="flowchart-node">
+                            <i data-lucide="zap-off" class="w-10 h-10 text-blue-500 mx-auto mb-2"></i>
+                            <h4 class="font-bold">Capped Grid Draw</h4>
+                            <p class="text-sm text-slate-600">New data centres get a firm, but limited, maximum power allocation from the public grid.</p>
+                        </div>
+                        <div class="hidden md:block relative h-full">
+                           <svg class="absolute top-1/2 left-0 -translate-y-1/2 w-full h-8 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                        </div>
+                        <div class="flowchart-node">
+                            <i data-lucide="wind" class="w-10 h-10 text-green-500 mx-auto mb-2"></i>
+                            <h4 class="font-bold">Private Generation Mandate</h4>
+                            <p class="text-sm text-slate-600">Operators must fund new, carbon-free generation to meet demand beyond their cap.</p>
+                        </div>
+                         <div class="hidden md:block relative h-full">
+                           <svg class="absolute top-1/2 left-0 -translate-y-1/2 w-full h-8 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
+                        </div>
+                        <div class="flowchart-node">
+                            <i data-lucide="sliders-horizontal" class="w-10 h-10 text-purple-500 mx-auto mb-2"></i>
+                            <h4 class="font-bold">Flexible Load Integration</h4>
+                            <p class="text-sm text-slate-600">Must have demand-response capabilities to act as a grid-stabilising asset during peak stress.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container lg:col-span-2">
+                    <h3 class="font-bold text-lg mb-4">Economic Incentives: Aligning Profit with Planet</h3>
+                     <p class="text-sm text-slate-500 mb-4">Financial self-interest is becoming a more powerful driver for corporate renewable investment than sustainability messaging alone. Policies like the U.S. Inflation Reduction Act provide a template.</p>
+                    <canvas id="incentivesChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-800 text-slate-300 mt-16">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 text-center">
+            <p class="font-bold">The Digital Climate Footprint</p>
+            <p class="text-sm">An analysis by the Centre for AI, Trust and Governance, The University of Sydney.</p>
+            <p class="text-xs text-slate-400 mt-4">August 21, 2025</p>
+        </div>
+    </footer>
+
+    <script>
+        // Use a flag to prevent animations from re-running on resize
+        let animationsInitialized = false;
+
+        // Main function to initialize all charts and animations
+        function initializeVisuals() {
+            if (animationsInitialized) return;
+            animationsInitialized = true;
+
+            lucide.createIcons();
+
+            const USYD_PRIMARY = '#D14223';
+            const USYD_DARK = '#2D2D2D';
+            const USYD_GREEN = '#16a34a'; // Kept for contrast
+            const USYD_AMBER = '#FBBF24';
+
+            // --- Executive Summary Charts ---
+            const exporterCtx = document.getElementById('exporterParadoxChart').getContext('2d');
+            new Chart(exporterCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Domestic Emissions', 'Fossil Fuel Export Emissions'],
+                    datasets: [{
+                        label: 'Share of Global CO2 Emissions',
+                        data: [1, 4.5],
+                        backgroundColor: [USYD_DARK, USYD_PRIMARY],
+                        borderColor: '#f8fafc',
+                        borderWidth: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: { label: (context) => `${context.label}: ${context.raw}% of Global CO₂` }
+                        }
+                    }
+                }
+            });
+            
+            // Risk Dial Animation
+            const riskDialPath = document.getElementById('risk-dial-path');
+            const riskDialText = document.getElementById('risk-dial-text');
+            let riskValue = 0;
+            const targetRisk = 8;
+            const riskAnimation = setInterval(() => {
+                if (riskValue >= targetRisk) {
+                    clearInterval(riskAnimation);
+                } else {
+                    riskValue++;
+                    riskDialText.textContent = `${riskValue}%`;
+                    riskDialPath.style.strokeDasharray = `${riskValue}, 100`;
+                }
+            }, 100);
+
+
+            // --- Part I Charts ---
+            const energyCtx = document.getElementById('energyDemandChart').getContext('2d');
+            new Chart(energyCtx, {
+                type: 'line',
+                data: {
+                    labels: ['2024', '2026', '2028', '2030', '2032', '2035'],
+                    datasets: [
+                        {
+                            label: 'Constrained Growth',
+                            data: [415, 550, 650, 700, 700, 700],
+                            borderColor: USYD_AMBER,
+                            backgroundColor: '#FBBF2420',
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Base Case',
+                            data: [415, 620, 800, 945, 1150, 1350],
+                            borderColor: USYD_PRIMARY,
+                            backgroundColor: '#D1422320',
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'High Growth',
+                            data: [415, 700, 950, 1200, 1450, 1700],
+                            borderColor: '#991b1b',
+                            backgroundColor: '#991b1b20',
+                            fill: true,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: { y: { beginAtZero: true, title: { display: true, text: 'Energy Consumption (TWh)' } } }
+                }
+            });
+
+            const raceCtx = document.getElementById('decarbonisationRaceChart').getContext('2d');
+            new Chart(raceCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Annual Rate of Change'],
+                    datasets: [
+                        {
+                            label: 'Data Centre Demand Growth',
+                            data: [15],
+                            backgroundColor: USYD_PRIMARY,
+                        },
+                        {
+                            label: 'Grid Decarbonisation',
+                            data: [-3.6],
+                            backgroundColor: USYD_GREEN,
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: { y: { title: { display: true, text: 'Annual Growth Rate (%)' } } },
+                    plugins: { tooltip: { callbacks: { label: (c) => `${c.dataset.label}: ${c.raw}%` } } }
+                }
+            });
+
+            // --- Part II Charts & Animations ---
+            const heatCtx = document.getElementById('heatAmplificationChart').getContext('2d');
+            const heatLabels = Array.from({ length: 51 }, (_, i) => i + 15); // Temps 15C to 65C
+            const normalDist = (x, mean, stdDev) => (1 / (stdDev * Math.sqrt(2 * Math.PI))) * Math.exp(-0.5 * Math.pow((x - mean) / stdDev, 2));
+            
+            const baselineData = heatLabels.map(x => normalDist(x, 35, 4));
+            const warmedData = heatLabels.map(x => normalDist(x, 36, 4)); // Shifted mean
+
+            new Chart(heatCtx, {
+                type: 'line',
+                data: {
+                    labels: heatLabels,
+                    datasets: [
+                        {
+                            label: 'Baseline Climate',
+                            data: baselineData,
+                            borderColor: USYD_DARK,
+                            backgroundColor: '#2D2D2D30',
+                            fill: true,
+                            pointRadius: 0,
+                            tension: 0.4
+                        },
+                        {
+                            label: 'Warmed Climate (+1°C Mean)',
+                            data: warmedData,
+                            borderColor: USYD_PRIMARY,
+                            backgroundColor: '#D1422330',
+                            fill: true,
+                            pointRadius: 0,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    scales: {
+                        x: { title: { display: true, text: 'Temperature (°C)' } },
+                        y: { display: false }
+                    },
+                    plugins: {
+                        legend: { position: 'bottom' }
+                    }
+                }
+            });
+            
+            // Bee Animations
+            const fertilityBar = document.getElementById('fertility-bar');
+            setTimeout(() => { fertilityBar.style.width = '100%'; }, 500);
+            setTimeout(() => { fertilityBar.style.width = '44%'; }, 1500);
+
+            const zombieColonyIcon = document.getElementById('zombie-colony-icon');
+            const beeIcons = zombieColonyIcon.querySelectorAll('.bee-icon');
+            setInterval(() => {
+                beeIcons.forEach(bee => bee.style.opacity = '1');
+                setTimeout(() => {
+                    beeIcons.forEach(bee => bee.style.opacity = '0');
+                }, 2000);
+            }, 4000);
+
+
+            // --- Part III Chart ---
+            const incentivesCtx = document.getElementById('incentivesChart').getContext('2d');
+            new Chart(incentivesCtx, {
+                type: 'bar',
+                data: {
+                    labels: ['Investment Tax Credit (ITC)', 'Domestic Content Bonus', 'Energy Community Bonus'],
+                    datasets: [{
+                        label: 'Potential Tax Credit (%)',
+                        data: [30, 10, 10],
+                        backgroundColor: [USYD_PRIMARY, USYD_AMBER, USYD_DARK],
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    scales: { x: { beginAtZero: true, title: { display: true, text: 'Credit Value (% of Investment)' } } },
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+        
+        // Initial check on load
+        document.addEventListener('DOMContentLoaded', () => {
+             // A small delay to ensure the page is fully rendered before starting animations
+            setTimeout(initializeVisuals, 200);
+        });
+
+    </script>
+</body>
+</html>
+
